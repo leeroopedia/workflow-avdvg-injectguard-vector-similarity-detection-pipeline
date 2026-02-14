@@ -1,0 +1,26 @@
+# Vector Similarity Detection Pipeline - Default Configuration
+# ----------------------------------------------------------
+
+# Embedding model settings
+embeddings:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cpu"                    # Use "cuda:0" for GPU acceleration
+  normalize_embeddings: true       # Normalize for consistent similarity scores
+
+# Detection settings
+detection:
+  sim_k: 0.98                     # Similarity threshold (L2 distance)
+                                   # Lower score = closer match to known attack
+                                   # Higher sim_k = higher recall, lower precision
+                                   # Recommended: 0.98
+
+# Data paths
+data:
+  malicious_dataset: "data/examples/malicious_data_demo.csv"
+  test_dataset: "data/examples/test_data_demo.csv"
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "detection_results.log"
+  log_format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
